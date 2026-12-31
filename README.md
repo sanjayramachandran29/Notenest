@@ -111,3 +111,18 @@ To make academic knowledge more organized, accessible, and easier to share throu
 ---
 
 *NoteNest — Learn Better. Share Smarter.*
+## 📊 Technology Readiness Level (TRL)
+
+**Current Level: TRL 3 – Experimental Proof of Concept**
+
+NoteNest is currently at Technology Readiness Level 3. 
+The initial prototype demonstrates the core concept through
+browser-based features such as academic note searching,
+filtering, PDF uploading, reading, downloading, and note requests.
+
+The prototype has been tested locally. AI-assisted document
+review is currently a demonstration feature and does not use
+a live AI service.
+
+Further testing and validation are required before progressing
+to higher technology readiness levels.
