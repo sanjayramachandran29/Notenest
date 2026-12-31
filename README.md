@@ -1,128 +1,54 @@
-# NoteNest 📚
+# NoteNest
 
-### A Global, Distraction-Free Platform for Sharing Academic Notes
+**A global, distraction-free platform for sharing academic notes, with AI-powered checks for possible writing and academic errors.**
 
-NoteNest is a student-focused platform designed to make academic notes easier to discover, read, organize, and share. It provides a centralized space for study materials with AI-assisted checks for possible writing and academic errors.
+## Current prototype: v0.1
 
-## 🎯 Project Objective
+This is a front-end demonstration built with HTML, CSS and vanilla JavaScript. It includes:
 
-To simplify the process of finding and sharing academic notes by providing an organized, accessible, and distraction-free learning platform.
+- Search and filter a sample notes library by institution, department, semester and unit
+- Upload a PDF with academic metadata
+- Demonstration review screen for AI quality-support workflow
+- Read and download PDFs uploaded in the current browser
+- Submit and display requests for notes
+- Responsive layout for desktop and mobile
 
-## ✨ Features
+## Run locally
 
-- **Subject-Wise Organization:** Browse notes based on department, year, semester, subject, and unit.
-- **Search and Filters:** Find relevant academic materials easily.
-- **PDF Upload:** Upload notes with academic details and document information.
-- **Read and Download:** Access available study materials.
-- **Request Notes:** Submit requests for missing study materials.
-- **AI-Assisted Review:** Demonstrates possible spelling, grammar, and academic error checks.
-- **Distraction-Free Interface:** Focuses on academic content without unnecessary social features.
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+3. No build step or package installation is required.
 
-## 🛠️ Technologies Used
+For best results, use a local development server such as VS Code Live Server.
 
-- HTML5
-- CSS3
-- JavaScript
-- Browser LocalStorage
-- PDF handling through the browser
+## Important prototype limitations
 
-## 🚀 Getting Started
+- Sample library entries are illustrative catalogue records, not actual downloadable course notes.
+- Uploaded PDF data and request records are stored in browser `localStorage`; they are not shared between users or devices.
+- The AI review is a clearly labelled demonstration. It does not call an AI model and does not verify academic correctness.
+- This prototype does not yet include authentication, moderation, cloud storage, backend APIs or production security.
+- Browser storage is limited. The upload demo restricts PDFs to 4 MB.
 
-Follow these steps to run NoteNest on your computer.
+## Planned next stage
 
-### Prerequisites
+1. Firebase Authentication for student accounts.
+2. Cloud Firestore for note metadata and note requests.
+3. Firebase Storage for PDF files.
+4. Server-side access rules, uploader ownership and moderation.
+5. A real AI-assisted review service with explicit human approval.
+6. Automated tests, deployment and evidence for TRL 4 validation.
 
-- A computer with Windows, Linux, or macOS.
-- A modern web browser (Google Chrome recommended).
-- Python installed (for the local development server).
+## Responsible sharing
 
-### Installation
+Upload only material you created or have permission to share. AI flags must be treated as suggestions, not authoritative corrections. Original documents should remain unchanged unless the uploader explicitly approves a replacement.
 
-1. Clone this repository:
+## Project team
 
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/NoteNest.git
-   ```
+- Harimithra P.
+- Sarathi S.
+- Dharanish K.G.
+- Saisabareesh V.
 
-2. Open the project folder:
+## Status
 
-   ```bash
-   cd NoteNest
-   ```
-
-3. Start the local server:
-
-   ```bash
-   python -m http.server 5500
-   ```
-
-4. Open your browser and visit:
-
-   ```text
-   http://localhost:5500
-   ```
-
-## 📁 Project Structure
-
-```text
-NoteNest/
-│
-├── index.html
-├── styles.css
-├── app.js
-│
-├── docs/
-│   ├── PROJECT_PLAN.md
-│   └── TEST_PLAN.md
-│
-└── README.md
-```
-
-## 🔍 Current Prototype Status
-
-NoteNest is currently a laptop-first proof-of-concept prototype.
-
-- Core interface and browser-based workflows are implemented.
-- Note metadata and requests are stored locally in the browser.
-- PDF handling is intended for local prototype use.
-- AI-assisted review is currently a demonstration feature, not a live AI service.
-- No cloud database, online synchronization, or production authentication is implemented.
-
-## 🔮 Future Enhancements
-
-- Integration of a real AI-powered document review service.
-- Secure user authentication and authorization.
-- Cloud-based document storage.
-- Institution-wise academic note management.
-- Improved document verification and moderation.
-- Deployment as a globally accessible platform.
-
-## 👨‍💻 Project Author
-
-**Sanjay R.**
-
-Department of Computer Science and Engineering  
-KPR Institute of Engineering and Technology
-
-## 📌 Project Vision
-
-To make academic knowledge more organized, accessible, and easier to share through a simple and focused digital platform.
-
----
-
-*NoteNest — Learn Better. Share Smarter.*
-## 📊 Technology Readiness Level (TRL)
-
-**Current Level: TRL 3 – Experimental Proof of Concept**
-
-NoteNest is currently at Technology Readiness Level 3. 
-The initial prototype demonstrates the core concept through
-browser-based features such as academic note searching,
-filtering, PDF uploading, reading, downloading, and note requests.
-
-The prototype has been tested locally. AI-assisted document
-review is currently a demonstration feature and does not use
-a live AI service.
-
-Further testing and validation are required before progressing
-to higher technology readiness levels.
+Front-end proof-of-concept. Not yet a validated TRL 4 system.

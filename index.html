@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NoteNest — Find. Read. Share.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NoteNest</span></a>
+    <nav><a href="#library">Explore notes</a><a href="#upload">Upload</a><a href="#requests">Request notes</a></nav>
+    <span class="status">Prototype · v0.1</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR STUDY SPACE, ORGANIZED</p>
+        <h1>Good notes.<br><em>Less searching.</em></h1>
+        <p class="lead">Discover, read and share academic notes in one focused place — across subjects, units and institutions.</p>
+        <div class="hero-actions"><a class="btn primary" href="#library">Explore library</a><a class="btn secondary" href="#upload">Share your notes</a></div>
+        <div class="mini-stats"><span><b id="noteCount">0</b> notes in library</span><span><b id="requestCount">0</b> requests</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="card-top"><span class="dot"></span><span>NOTE OF THE DAY</span><span class="pill">Featured</span></div>
+        <div class="paper-icon">✦</div><h3>Learn one concept at a time.</h3>
+        <p>Well-organized notes make revision calmer and help you focus on what matters.</p>
+        <div class="paper-lines"><i></i><i></i><i></i></div>
+        <small>NOTENEST · STUDY SMARTER</small>
+      </div>
+    </section>
+    <section class="section" id="library">
+      <div class="section-heading"><div><p class="eyebrow">THE LIBRARY</p><h2>Find your next study resource</h2><p class="muted">Search public notes or narrow results using academic filters.</p></div><span class="count" id="resultsCount">0 results</span></div>
+      <div class="filters">
+        <label class="searchbox"><span>⌕</span><input id="search" placeholder="Search title, subject or keyword…"></label>
+        <select id="institution"><option value="">All institutions</option></select>
+        <select id="department"><option value="">All departments</option><option>CSE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Independent</option></select>
+        <select id="semester"><option value="">All semesters</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        <select id="unit"><option value="">All units</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </div>
+      <div class="notes-grid" id="notesGrid"></div>
+      <div class="empty hidden" id="empty">No notes match these filters. Try another search or request the notes you need.</div>
+    </section>
+    <section class="split-section">
+      <div class="panel upload-panel" id="upload">
+        <p class="eyebrow">CONTRIBUTE</p><h2>Share useful notes</h2><p class="muted">Add academic details so other students can find your document.</p>
+        <form id="uploadForm">
+          <label>Note title<input required id="title" placeholder="e.g. Data Structures — Unit 2"></label>
+          <div class="two-col"><label>Institution<input required id="college" placeholder="Institution name"></label><label>Department<select id="upDept"><option>CSE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Independent</option></select></label></div>
+          <div class="two-col"><label>Semester<select id="upSem"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><label>Unit<select id="upUnit"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+          <label>Subject<input required id="subject" placeholder="Subject name"></label>
+          <label class="file-label">PDF document<input required id="pdf" type="file" accept="application/pdf"></label>
+          <label class="check"><input required type="checkbox"> I confirm I own this material or have permission to share it.</label>
+          <button class="btn primary full" type="submit">Review and add note</button>
+        </form>
+        <p class="tiny">Prototype note: uploads are kept in this browser session/local storage metadata. Connect Firebase Storage for real multi-user file hosting.</p>
+      </div>
+      <div class="panel ai-panel">
+        <p class="eyebrow">AI QUALITY SUPPORT</p><h2>Helpful checks. Human decisions.</h2><p class="muted">The prototype demonstrates a review workflow. It does not certify academic correctness.</p>
+        <div class="ai-step"><b>01</b><span><strong>Upload</strong><small>Submit a PDF with academic details.</small></span></div>
+        <div class="ai-step"><b>02</b><span><strong>Check</strong><small>Demo checker returns sample writing-review flags.</small></span></div>
+        <div class="ai-step"><b>03</b><span><strong>Review</strong><small>Uploader decides what to change.</small></span></div>
+        <div class="ai-step"><b>04</b><span><strong>Publish</strong><small>Original document remains unchanged.</small></span></div>
+        <div class="notice"><b>Responsible AI</b><br>Flags are suggestions only. They may be incorrect and must be reviewed by the uploader.</div>
+      </div>
+    </section>
+    <section class="section requests" id="requests">
+      <div><p class="eyebrow">COMMUNITY NEEDS</p><h2>Can't find the notes?</h2><p class="muted">Send a request so the missing subject or unit can be added to the library.</p></div>
+      <form id="requestForm" class="request-form"><input id="reqSubject" required placeholder="Subject name"><input id="reqUnit" required placeholder="Unit / topic"><button class="btn primary" type="submit">Submit request</button></form>
+      <div id="requestList" class="request-list"></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">N</span><span>NoteNest</span></a><span>Open the platform. Find the notes. Read the notes.</span><span>Prototype v0.1</span></footer>
+  <dialog id="reviewDialog"><div class="dialog-head"><span class="eyebrow">UPLOAD REVIEW</span><button id="closeDialog" class="close">×</button></div><h2>AI check demonstration</h2><p class="muted">These are illustrative demo flags, not results from a real AI model.</p><div class="flag"><b>Writing review</b><p>Check spelling, grammar and sentence clarity before publishing.</p></div><div class="flag"><b>Academic review</b><p>Verify formulas, definitions, diagrams and references against trusted course material.</p></div><p class="notice">No changes have been made to your original PDF.</p><button id="confirmPublish" class="btn primary full">Publish note to this prototype</button></dialog>
+  <script src="app.js"></script>
+</body></html>
